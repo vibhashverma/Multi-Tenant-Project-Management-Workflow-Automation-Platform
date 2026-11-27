@@ -60,3 +60,7 @@ Single contributor history.
 
 ## 17. Future improvements
 Enable required reviews and signed commits.
+
+## Screenshots
+
+No screenshots: no GitHub remote exists yet. Nothing here is mocked up.

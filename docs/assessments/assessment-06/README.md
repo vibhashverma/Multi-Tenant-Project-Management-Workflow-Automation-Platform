@@ -70,3 +70,19 @@ Synchronous computation capped at 50k tasks/request; larger orgs use the hourly 
 
 ## 17. Future improvements
 Streaming/columnar payloads, caching by dataset hash.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Analytics dashboard seeded**
+
+![Analytics dashboard seeded](../../../evidence/assessment-06/screenshots/assessment-06-analytics-dashboard-seeded.png)
+
+**Analytics dashboard**
+
+![Analytics dashboard](../../../evidence/assessment-06/screenshots/assessment-06-analytics-dashboard.png)
+
+**Swagger analytics api**
+
+![Swagger analytics api](../../../evidence/assessment-06/screenshots/assessment-06-swagger-analytics-api.png)

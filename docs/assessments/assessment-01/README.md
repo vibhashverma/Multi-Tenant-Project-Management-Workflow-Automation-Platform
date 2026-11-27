@@ -81,3 +81,39 @@ Production build: all 40 routes compiled; `tsc` and ESLint clean.
 
 ## 17. Future improvements
 Optimistic UI for board moves, i18n, offline banners, more component tests.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Kanban board**
+
+![Kanban board](../../../evidence/assessment-01/screenshots/assessment-01-kanban-board.png)
+
+**Login page**
+
+![Login page](../../../evidence/assessment-01/screenshots/assessment-01-login-page.png)
+
+**Member dashboard**
+
+![Member dashboard](../../../evidence/assessment-01/screenshots/assessment-01-member-dashboard.png)
+
+**Mobile responsive**
+
+![Mobile responsive](../../../evidence/assessment-01/screenshots/assessment-01-mobile-responsive.png)
+
+**Owner dashboard**
+
+![Owner dashboard](../../../evidence/assessment-01/screenshots/assessment-01-owner-dashboard.png)
+
+**Projects list**
+
+![Projects list](../../../evidence/assessment-01/screenshots/assessment-01-projects-list.png)
+
+**Registration page**
+
+![Registration page](../../../evidence/assessment-01/screenshots/assessment-01-registration-page.png)
+
+**Seeded owner dashboard**
+
+![Seeded owner dashboard](../../../evidence/assessment-01/screenshots/assessment-01-seeded-owner-dashboard.png)

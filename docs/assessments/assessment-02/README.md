@@ -72,3 +72,19 @@ Offset pagination (not cursor) — fine for the expected list sizes; documented.
 
 ## 17. Future improvements
 Cursor pagination for activity feeds; ETag/If-None-Match caching for reads.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**My tasks**
+
+![My tasks](../../../evidence/assessment-02/screenshots/assessment-02-my-tasks.png)
+
+**Projects list**
+
+![Projects list](../../../evidence/assessment-02/screenshots/assessment-02-projects-list.png)
+
+**Task list filters**
+
+![Task list filters](../../../evidence/assessment-02/screenshots/assessment-02-task-list-filters.png)

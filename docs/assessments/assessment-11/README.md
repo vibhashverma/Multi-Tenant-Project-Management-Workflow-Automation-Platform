@@ -60,3 +60,7 @@ Note: `npm audit --audit-level=high` currently fails for the backend on Prisma C
 
 ## 17. Future improvements
 SBOM + image signing (cosign).
+
+## Screenshots
+
+No screenshots: no CI run has happened (no GitHub remote). Nothing here is mocked up.

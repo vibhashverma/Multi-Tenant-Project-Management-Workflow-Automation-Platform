@@ -65,3 +65,39 @@ Drills ran locally, not on production infrastructure.
 
 ## 17. Future improvements
 Game-day automation in staging.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Cross tenant ui denied**
+
+![Cross tenant ui denied](../../../evidence/assessment-15/screenshots/assessment-15-cross-tenant-ui-denied.png)
+
+**Org audit log**
+
+![Org audit log](../../../evidence/assessment-15/screenshots/assessment-15-org-audit-log.png)
+
+**Platform admin audit**
+
+![Platform admin audit](../../../evidence/assessment-15/screenshots/assessment-15-platform-admin-audit.png)
+
+**Platform admin organizations**
+
+![Platform admin organizations](../../../evidence/assessment-15/screenshots/assessment-15-platform-admin-organizations.png)
+
+**Platform admin overview**
+
+![Platform admin overview](../../../evidence/assessment-15/screenshots/assessment-15-platform-admin-overview.png)
+
+**Readiness probe**
+
+![Readiness probe](../../../evidence/assessment-15/screenshots/assessment-15-readiness-probe.png)
+
+**Stale update conflict dialog**
+
+![Stale update conflict dialog](../../../evidence/assessment-15/screenshots/assessment-15-stale-update-conflict-dialog.png)
+
+**Unknown org 404**
+
+![Unknown org 404](../../../evidence/assessment-15/screenshots/assessment-15-unknown-org-404.png)

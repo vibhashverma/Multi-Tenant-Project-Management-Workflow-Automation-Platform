@@ -74,3 +74,23 @@ No PostgreSQL row-level security (isolation is enforced by composite FKs + scope
 
 ## 17. Future improvements
 Add RLS as a further layer; table partitioning for activity/audit at scale.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Kanban board seeded**
+
+![Kanban board seeded](../../../evidence/assessment-03/screenshots/assessment-03-kanban-board-seeded.png)
+
+**Milestones**
+
+![Milestones](../../../evidence/assessment-03/screenshots/assessment-03-milestones.png)
+
+**Task detail comments subtasks**
+
+![Task detail comments subtasks](../../../evidence/assessment-03/screenshots/assessment-03-task-detail-comments-subtasks.png)
+
+**Teams**
+
+![Teams](../../../evidence/assessment-03/screenshots/assessment-03-teams.png)

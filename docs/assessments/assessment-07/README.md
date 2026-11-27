@@ -72,3 +72,27 @@ At-least-once e-mail: a crash between SMTP acceptance and status update can send
 
 ## 17. Future improvements
 Provider idempotency keys (SES/Postmark API), Bull Board UI.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Notification center**
+
+![Notification center](../../../evidence/assessment-07/screenshots/assessment-07-notification-center.png)
+
+**Notifications**
+
+![Notifications](../../../evidence/assessment-07/screenshots/assessment-07-notifications.png)
+
+**Platform admin jobs dlq**
+
+![Platform admin jobs dlq](../../../evidence/assessment-07/screenshots/assessment-07-platform-admin-jobs-dlq.png)
+
+**Project activity feed**
+
+![Project activity feed](../../../evidence/assessment-07/screenshots/assessment-07-project-activity-feed.png)
+
+**Workflow rules**
+
+![Workflow rules](../../../evidence/assessment-07/screenshots/assessment-07-workflow-rules.png)

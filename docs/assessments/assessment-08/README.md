@@ -70,3 +70,15 @@ Single platform-wide webhook secret; S3/SMTP untested against live providers.
 
 ## 17. Future improvements
 Per-tenant webhook secrets and outbound webhooks; virus scanning of uploads.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Org settings integrations**
+
+![Org settings integrations](../../../evidence/assessment-08/screenshots/assessment-08-org-settings-integrations.png)
+
+**Task attachments**
+
+![Task attachments](../../../evidence/assessment-08/screenshots/assessment-08-task-attachments.png)

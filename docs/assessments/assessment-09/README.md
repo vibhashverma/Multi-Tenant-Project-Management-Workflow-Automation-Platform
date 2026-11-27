@@ -61,3 +61,7 @@ Unverified locally (see above).
 
 ## 17. Future improvements
 Kubernetes manifests / Helm chart.
+
+## Screenshots
+
+No screenshots: Docker was not available on this machine. Nothing here is mocked up.

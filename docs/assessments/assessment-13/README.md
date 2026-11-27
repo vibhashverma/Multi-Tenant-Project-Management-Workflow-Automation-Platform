@@ -66,3 +66,11 @@ Response schemas are envelopes with examples rather than full per-endpoint JSON 
 
 ## 17. Future improvements
 Typed response schemas (zod) for every endpoint.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Swagger core api**
+
+![Swagger core api](../../../evidence/assessment-13/screenshots/assessment-13-swagger-core-api.png)

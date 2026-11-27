@@ -69,3 +69,11 @@ Low frontend unit coverage.
 
 ## 17. Future improvements
 Visual regression, load tests (k6).
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Backend coverage report**
+
+![Backend coverage report](../../../evidence/assessment-12/screenshots/assessment-12-backend-coverage-report.png)

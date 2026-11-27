@@ -71,3 +71,27 @@ HS256 shared secret (single API service); no MFA; password-reset e-mail goes thr
 
 ## 17. Future improvements
 Asymmetric keys (RS256/EdDSA) with key rotation, MFA/WebAuthn, breached-password check.
+
+## Screenshots
+
+Real captures of the app running locally with the seeded demo data (Playwright: `tests/e2e/journey.spec.ts` and `tests/demo/tour.spec.ts`). Full walkthrough video: [`evidence/demo/worksphere-demo.webm`](../../../evidence/demo/worksphere-demo.webm).
+
+**Account sessions**
+
+![Account sessions](../../../evidence/assessment-04/screenshots/assessment-04-account-sessions.png)
+
+**Invitations**
+
+![Invitations](../../../evidence/assessment-04/screenshots/assessment-04-invitations.png)
+
+**Login page**
+
+![Login page](../../../evidence/assessment-04/screenshots/assessment-04-login-page.png)
+
+**Org members roles**
+
+![Org members roles](../../../evidence/assessment-04/screenshots/assessment-04-org-members-roles.png)
+
+**Project members**
+
+![Project members](../../../evidence/assessment-04/screenshots/assessment-04-project-members.png)

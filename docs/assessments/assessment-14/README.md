@@ -62,3 +62,7 @@ Not deployed.
 
 ## 17. Future improvements
 Managed Postgres (PITR), uptime monitoring, Grafana dashboards.
+
+## Screenshots
+
+No screenshots: nothing has been deployed. Nothing here is mocked up.

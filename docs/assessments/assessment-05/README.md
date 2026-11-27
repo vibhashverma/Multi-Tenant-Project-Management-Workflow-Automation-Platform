@@ -76,3 +76,7 @@ Throughput ≈ 8–9k rows/s (validation-bound).
 
 ## 17. Future improvements
 Optional `--fast` mode with lighter validation; multiprocessing by project shard.
+
+## Screenshots
+
+No screenshots: this assessment has no UI; see the test output in evidence/. Nothing here is mocked up.
