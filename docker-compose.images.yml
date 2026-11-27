@@ -1,0 +1,8 @@
+# Use pre-built registry images instead of local builds (used by scripts/deploy.sh).
+# IMAGE_TAG comes from /opt/worksphere/.image-tag; REGISTRY e.g. ghcr.io/<owner>/<repo>.
+services:
+  api: { image: "${REGISTRY}/api:${IMAGE_TAG}", build: !reset null }
+  worker-notifications: { image: "${REGISTRY}/api:${IMAGE_TAG}", build: !reset null }
+  worker-analytics: { image: "${REGISTRY}/api:${IMAGE_TAG}", build: !reset null }
+  frontend: { image: "${REGISTRY}/frontend:${IMAGE_TAG}", build: !reset null }
+  analytics: { image: "${REGISTRY}/analytics:${IMAGE_TAG}", build: !reset null }

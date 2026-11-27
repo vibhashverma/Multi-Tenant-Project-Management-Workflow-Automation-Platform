@@ -1,0 +1,13 @@
+# Production-like overrides: TLS termination on 443 (certificates mounted from
+# the host, e.g. Let's Encrypt), secure cookies, no dev-only services.
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  api:
+    environment:
+      COOKIE_SECURE: "true"
+      LOG_LEVEL: info
+  nginx:
+    volumes:
+      - ./infrastructure/nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    ports: ["80:80", "443:443"]
