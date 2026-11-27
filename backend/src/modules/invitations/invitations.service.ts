@@ -9,6 +9,7 @@ import { enqueueEmail } from '../../jobs/queues';
 import { invitationEmail } from '../../integrations/email/templates';
 import { recordAudit, type RequestMeta } from '../audit/audit.service';
 import { hashPassword } from '../auth/password';
+import { invalidateMembershipCache } from '../../middleware/tenant';
 import { passwordSchema, nameSchema } from '../auth/auth.schemas';
 
 const INVITATION_TTL_DAYS = 7;
@@ -206,6 +207,7 @@ export const invitationsService = {
         meta,
         tx,
       );
+      invalidateMembershipCache(inv.organizationId);
       return { membership: m, userId };
     });
     return { organizationId: inv.organizationId, role: membership.role, userId, createdUser };

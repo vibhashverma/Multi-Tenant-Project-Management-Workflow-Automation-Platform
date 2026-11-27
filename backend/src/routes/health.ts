@@ -32,7 +32,19 @@ async function timed(fn: () => Promise<unknown>) {
 healthRouter.get('/ready', async (_req, res) => {
   const [database, redis, analytics, storage] = await Promise.all([
     timed(() => prisma.$queryRaw`SELECT 1`),
-    env.QUEUES_ENABLED ? timed(() => getRedis().ping()) : Promise.resolve({ ok: true, latencyMs: 0, skipped: true }),
+    env.QUEUES_ENABLED
+      ? timed(async () => {
+          const r = getRedis();
+          // First probe after start-up: give an in-progress connection up to 1 s instead of reporting a false outage.
+          if (r.status === 'connecting' || r.status === 'connect' || r.status === 'wait') {
+            await new Promise((res) => {
+              r.once('ready', res);
+              setTimeout(res, 1000).unref();
+            });
+          }
+          return r.ping();
+        })
+      : Promise.resolve({ ok: true, latencyMs: 0, skipped: true }),
     timed(async () => {
       if (!(await analyticsReady())) throw new Error('not ready');
     }),

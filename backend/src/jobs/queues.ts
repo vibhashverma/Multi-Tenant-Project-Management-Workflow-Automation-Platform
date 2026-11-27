@@ -64,9 +64,26 @@ export function toJobId(key: string): string {
  * already exists, which is the first layer of duplicate-job protection (the
  * second is the idempotent handler + database unique constraints).
  */
+/**
+ * Upper bound for a producer-side enqueue. BullMQ connections keep an offline
+ * queue, so during a Redis outage `add()` would wait for reconnection and block
+ * the HTTP request (incident 2 root cause). After this timeout the caller falls
+ * back to the transactional outbox; if the buffered `add()` later succeeds, the
+ * relay's re-enqueue with the same jobId is ignored by BullMQ (no duplicate).
+ */
+export const ENQUEUE_TIMEOUT_MS = 1500;
+
 export async function enqueue<T extends object>(name: QueueName, jobName: string, data: T, jobId: string, opts: JobsOptions = {}) {
   if (!env.QUEUES_ENABLED) return false;
-  await getQueue(name).add(jobName, data, { jobId: toJobId(jobId), ...opts });
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`enqueue to ${name} timed out after ${ENQUEUE_TIMEOUT_MS}ms (Redis unavailable?)`)), ENQUEUE_TIMEOUT_MS);
+  });
+  try {
+    await Promise.race([getQueue(name).add(jobName, data, { jobId: toJobId(jobId), ...opts }), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
   return true;
 }
 

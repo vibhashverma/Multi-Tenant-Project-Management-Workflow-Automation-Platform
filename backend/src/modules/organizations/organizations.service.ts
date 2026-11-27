@@ -8,6 +8,7 @@ import { recordAudit, type RequestMeta } from '../audit/audit.service';
 import { organizationsRepository as repo } from './organizations.repository';
 import { orgSettingsSchema } from './organizations.schemas';
 import { getPlatformSettings } from '../admin/platformSettings';
+import { invalidateMembershipCache } from '../../middleware/tenant';
 
 function slugify(name: string) {
   return (
@@ -109,6 +110,7 @@ export const organizationsService = {
         throw unprocessable('VALIDATION_ERROR', 'An organization must keep at least one owner');
       }
       const updated = await tx.organizationMembership.update({ where: { id: membershipId }, data: { role } });
+      invalidateMembershipCache(tenant.organizationId);
       await recordAudit(
         {
           organizationId: tenant.organizationId,
@@ -142,6 +144,7 @@ export const organizationsService = {
         where: { id: membershipId },
         data: { status: 'REMOVED', removedAt: new Date() },
       });
+      invalidateMembershipCache(tenant.organizationId);
       const released = await tx.task.updateMany({
         where: { organizationId: tenant.organizationId, assigneeId: userId, status: { notIn: ['DONE', 'CANCELLED'] } },
         data: { assigneeId: null, version: { increment: 1 } },

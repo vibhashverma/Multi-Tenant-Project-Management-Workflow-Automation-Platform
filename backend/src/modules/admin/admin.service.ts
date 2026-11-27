@@ -5,6 +5,7 @@ import { forbidden, notFound, unprocessable } from '../../lib/errors';
 import { recordAudit, type RequestMeta } from '../audit/audit.service';
 import { getQueue, toJobId, type QueueName, QUEUES } from '../../jobs/queues';
 import { authRepository } from '../auth/auth.repository';
+import { invalidateMembershipCache } from '../../middleware/tenant';
 
 export const adminService = {
   async overview() {
@@ -92,6 +93,7 @@ export const adminService = {
     const org = await prisma.organization.findUnique({ where: { id } });
     if (!org) throw notFound('Organization');
     const updated = await prisma.organization.update({ where: { id }, data: { status } });
+    invalidateMembershipCache(id);
     await recordAudit({ organizationId: null, actorId, action: `platform.organization_${status === 'SUSPENDED' ? 'suspended' : 'reactivated'}`, entityType: 'organization', entityId: id }, meta);
     return updated;
   },
