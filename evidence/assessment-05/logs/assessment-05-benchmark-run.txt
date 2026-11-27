@@ -1,0 +1,5 @@
+correctness: {"rows": 20000, "completed_by_assignee_match": true, "project_totals_match": true, "project_completed_match": true, "row_count_match": true, "all_passed": true}
+performance: {"rows": 20000, "file_mb": 2.4, "distinct_tasks": 4467, "streaming_seconds": 2.23, "streaming_rows_per_second": 8964, "streaming_peak_mb": 5.4, "naive_seconds": 0.65, "naive_peak_mb": 19.1}
+performance: {"rows": 100000, "file_mb": 12.1, "distinct_tasks": 22255, "streaming_seconds": 11.37, "streaming_rows_per_second": 8792, "streaming_peak_mb": 24.0, "naive_seconds": 3.58, "naive_peak_mb": 96.4}
+performance: {"rows": 200000, "file_mb": 24.2, "distinct_tasks": 44453, "streaming_seconds": 24.17, "streaming_rows_per_second": 8273, "streaming_peak_mb": 49.1, "naive_seconds": 8.19, "naive_peak_mb": 193.0}
+results written to ..\evidence\assessment-05\test-results\assessment-05-benchmark-results.json

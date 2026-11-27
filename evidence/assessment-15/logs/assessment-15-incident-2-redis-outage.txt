@@ -1,0 +1,43 @@
+=== 2026-11-27T13:07:59Z Redis STOPPED — readiness:
+{"status":"degraded","checks":{"database":{"ok":true,"latencyMs":10},"redis":{"ok":false,"latencyMs":4,"error":"Stream isn't writeable and enableOfflineQueue options is false"},"analytics":{"ok":true,"latencyMs":11},"storage":{"ok":true,"latencyMs":5}}}
+=== create a task while Redis is down (API must keep working):
+n":1,"createdAt":"2026-11-27T13:07:59.696Z","updatedAt":"2026-11-27T13:07:59.696Z","project":{"id":"cf95a88e-15f0-4da9-8a48-47aa73e931b3","key":"WEB","name":"Website relaunch"},"milestone":null,"assignee":null,"reporter":{"id":"2991d51e-32fe-4574-8f5a-30599f5b0356","name":"Priya Patel"},"_count":{"subtasks":0,"comments":0,"attachments":0},"key":"WEB-10","isOverdue":false}}
+HTTP 201 in 134.831312s
+        type         | unpublished | publish_attempts 
+---------------------+-------------+------------------
+ task.created        | f           |                0
+ task.updated        | f           |                0
+ task.status_changed | f           |                0
+(3 rows)
+
+
+######## ROOT CAUSE: request above hung until Redis returned (BullMQ add() waits on its offline queue). FIX: bounded enqueue (ENQUEUE_TIMEOUT_MS=1500) + outbox fallback. RE-RUN AFTER FIX:
+=== 2026-11-27T13:14:52Z Redis STOPPED — readiness:
+{"status":"degraded","checks":{"database":{"ok":true,"latencyMs":5},"redis":{"ok":false,"latencyMs":3,"error":"Stream isn't writeable and enableOfflineQueue options is false"},"analytics":{"ok":true,"latencyMs":10},"storage":{"ok":true,"latencyMs":3}}}
+=== create a task while Redis is down (API must keep working):
+ion":1,"createdAt":"2026-11-27T13:14:52.584Z","updatedAt":"2026-11-27T13:14:52.584Z","project":{"id":"cf95a88e-15f0-4da9-8a48-47aa73e931b3","key":"WEB","name":"Website relaunch"},"milestone":null,"assignee":null,"reporter":{"id":"2991d51e-32fe-4574-8f5a-30599f5b0356","name":"Priya Patel"},"_count":{"subtasks":0,"comments":0,"attachments":0},"key":"WEB-11","isOverdue":false}}
+HTTP 201 in 1.562928s
+               title                |   status    |        type         | published 
+------------------------------------+-------------+---------------------+-----------
+ Drill: created during Redis outage | IN_PROGRESS | task.created        | t
+ Drill: created during Redis outage | IN_PROGRESS | task.updated        | t
+ Drill: created during Redis outage | IN_PROGRESS | task.status_changed | t
+ Drill: created during Redis outage | TODO        | task.created        | f
+(4 rows)
+
+=== 2026-11-27T13:15:35Z Redis RESTORED — readiness:
+{"status":"ready","checks":{"database":{"ok":true,"latencyMs":4},"redis":{"ok":true,"latencyMs":3},"analytics":{"ok":true,"latencyMs":7},"storage":{"ok":true,"latencyMs":2}}}
+=== outbox after relay (worker re-published; workflow ran):
+   status    | version |        type         | published 
+-------------+---------+---------------------+-----------
+ IN_PROGRESS |       2 | task.created        | t
+ IN_PROGRESS |       2 | task.updated        | t
+ IN_PROGRESS |       2 | task.status_changed | t
+ IN_PROGRESS |       2 | task.created        | t
+ IN_PROGRESS |       2 | task.updated        | t
+ IN_PROGRESS |       2 | task.status_changed | t
+(6 rows)
+
+{"level":30,"time":"2026-11-27T13:15:13.898Z","service":"worksphere-api","env":"development","redis":"queue:emails","msg":"redis connection restored"}
+{"level":30,"time":"2026-11-27T13:15:13.898Z","service":"worksphere-api","env":"development","redis":"worker:analytics","msg":"redis connection restored"}
+{"level":30,"time":"2026-11-27T13:15:13.930Z","service":"worksphere-api","env":"development","published":1,"msg":"outbox relay published events"}

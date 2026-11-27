@@ -1,0 +1,30 @@
+{
+  "input": "samples\\task-activity-sample.csv",
+  "elapsed_seconds": 0.058,
+  "rows_per_second": 6951,
+  "validation": {
+    "rows_read": 400,
+    "valid_rows": 394,
+    "invalid_rows": 6,
+    "duplicate_rows": 0,
+    "issues_reported": 6,
+    "issues_truncated": false,
+    "dedupe_saturated": false
+  },
+  "totals": {
+    "tasks": 89,
+    "people": 40,
+    "projects": 8,
+    "overdue_tasks": 37,
+    "first_event_at": "2026-09-03T03:11:40.618695+00:00",
+    "last_event_at": "2026-11-29T08:13:40.491938+00:00"
+  },
+  "reports": [
+    "samples\\output-csv\\report.json",
+    "samples\\output-csv\\productivity_by_assignee.csv",
+    "samples\\output-csv\\project_summary.csv",
+    "samples\\output-csv\\overdue_tasks.csv",
+    "samples\\output-csv\\daily_activity.csv",
+    "samples\\output-csv\\validation_issues.csv"
+  ]
+}

@@ -1,0 +1,44 @@
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "worksphere", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+                     List of tables
+ Schema |           Name           | Type  |   Owner    
+--------+--------------------------+-------+------------
+ public | _prisma_migrations       | table | worksphere
+ public | activity_events          | table | worksphere
+ public | analytics_snapshots      | table | worksphere
+ public | attachments              | table | worksphere
+ public | audit_logs               | table | worksphere
+ public | calendar_feeds           | table | worksphere
+ public | comments                 | table | worksphere
+ public | domain_events            | table | worksphere
+ public | invitations              | table | worksphere
+ public | job_records              | table | worksphere
+ public | milestones               | table | worksphere
+ public | notification_preferences | table | worksphere
+ public | notifications            | table | worksphere
+ public | organization_memberships | table | worksphere
+ public | organizations            | table | worksphere
+ public | password_reset_tokens    | table | worksphere
+ public | platform_settings        | table | worksphere
+ public | project_members          | table | worksphere
+ public | projects                 | table | worksphere
+ public | refresh_tokens           | table | worksphere
+ public | sessions                 | table | worksphere
+ public | subtasks                 | table | worksphere
+ public | tasks                    | table | worksphere
+ public | team_members             | table | worksphere
+ public | teams                    | table | worksphere
+ public | users                    | table | worksphere
+ public | webhook_events           | table | worksphere
+ public | workflow_executions      | table | worksphere
+ public | workflow_rules           | table | worksphere
+(29 rows)
+

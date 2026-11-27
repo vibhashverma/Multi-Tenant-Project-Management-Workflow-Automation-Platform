@@ -1,0 +1,30 @@
+=== baseline (normal API :4000)
+normal 200 0.033789s
+normal 200 0.033126s
+normal 200 0.013992s
+=== with CHAOS_DB_LATENCY_MS=250 (API :4100)
+chaos 200 1.048591s
+chaos 200 0.814192s
+chaos 200 0.809400s
+=== slow-query log lines from :4100
+{"level":40,"time":"2026-11-27T13:16:01.844Z","service":"worksphere-api","env":"development","model":"OrganizationMembership","operation":"findUnique","durationMs":266,"msg":"slow database query"}
+{"level":40,"time":"2026-11-27T13:16:02.113Z","service":"worksphere-api","env":"development","model":"Task","operation":"count","durationMs":268,"msg":"slow database query"}
+{"level":40,"time":"2026-11-27T13:16:02.115Z","service":"worksphere-api","env":"development","model":"Task","operation":"findMany","durationMs":270,"msg":"slow database query"}
+{"level":40,"time":"2026-11-27T12:50:49.094Z","service":"worksphere-api","env":"development","model":"DomainEvent","operation":"findMany","durationMs":261,"msg":"slow database query"}
+=== db_query_duration histogram (:4100 /metrics)
+worksphere_db_query_duration_seconds_bucket{le="0.5",model="Task",operation="findMany"} 3
+=== query plan check for the hot path (index usage)
+SET
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Index Scan using tasks_organization_id_due_date_idx on tasks  (cost=0.14..8.16 rows=1 width=632)
+   Index Cond: (organization_id = '0b7877fd-c47a-4f65-ad75-eb477653ecbe'::uuid)
+   Filter: ((assignee_id IS NOT NULL) AND (deleted_at IS NULL) AND (status = ANY ('{TODO,IN_PROGRESS}'::"TaskStatus"[])))
+(3 rows)
+
+
+######## AFTER FIX (2 s membership cache; session check still per-request) — same 250 ms injected latency:
+chaos-fixed 200 0.965849s
+chaos-fixed 200 0.541472s
+chaos-fixed 200 0.526073s
+chaos-fixed 200 0.533588s

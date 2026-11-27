@@ -1,0 +1,16 @@
+=== 2026-11-27T13:23:08Z backup (local dev DB, port 5433)
+backup written: ~/tools/backups/worksphere-20261127T132309Z.dump
+=== source row counts
+organizations|8
+users|19
+tasks|19
+audit_logs|80
+=== restore into scratch DB + counts
+NOTICE:  database "worksphere_restore_check" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+organizations|8
+users|19
+tasks|19
+audit_logs|80
+DROP DATABASE
