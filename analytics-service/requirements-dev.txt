@@ -1,0 +1,7 @@
+-r requirements.txt
+httpx==0.28.*
+pytest==9.*
+pytest-cov==7.*
+ruff==0.14.*
+mypy==1.19.*
+anyio==4.*

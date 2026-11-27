@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worksphere-processing"
+version = "1.0.0"
+description = "Streaming processor for WorkSphere task-activity exports (CSV/JSON) with productivity metrics and reports"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7"]
+
+[project.scripts]
+worksphere-process = "worksphere_processing.__main__:main"
+
+[tool.setuptools]
+packages = ["worksphere_processing"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: larger streaming/benchmark tests"]
+
+[tool.coverage.run]
+source = ["worksphere_processing", "app", "routers", "services", "schemas"]
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = [".venv", "samples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "UP007", "UP006", "UP035", "UP045", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "E501", "UP028"]
+"benchmarks/**" = ["S311"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+exclude = ["\\.venv", "tests", "benchmarks"]

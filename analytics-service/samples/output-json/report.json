@@ -1,0 +1,1446 @@
+{
+  "as_of": "2026-11-27T00:00:00+00:00",
+  "validation": {
+    "rows_read": 400,
+    "valid_rows": 394,
+    "invalid_rows": 6,
+    "duplicate_rows": 0,
+    "issues_reported": 6,
+    "issues_truncated": false,
+    "dedupe_saturated": false
+  },
+  "people": [
+    {
+      "assignee_id": "user-001",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 4,
+      "events": 7
+    },
+    {
+      "assignee_id": "user-002",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 3,
+      "events": 6
+    },
+    {
+      "assignee_id": "user-003",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 95.36,
+      "avg_lead_time_hours": 136.31,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 1,
+      "events": 11
+    },
+    {
+      "assignee_id": "user-004",
+      "tasks_completed": 5,
+      "avg_cycle_time_hours": 82.0,
+      "avg_lead_time_hours": 105.55,
+      "on_time_completion_rate": 0.8,
+      "open_tasks": 1,
+      "overdue_tasks": 0,
+      "comments": 1,
+      "events": 19
+    },
+    {
+      "assignee_id": "user-005",
+      "tasks_completed": 3,
+      "avg_cycle_time_hours": 65.0,
+      "avg_lead_time_hours": 102.27,
+      "on_time_completion_rate": 0.6667,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 3,
+      "events": 14
+    },
+    {
+      "assignee_id": "user-006",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 50.79,
+      "avg_lead_time_hours": 114.42,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 4,
+      "events": 9
+    },
+    {
+      "assignee_id": "user-007",
+      "tasks_completed": 3,
+      "avg_cycle_time_hours": 79.39,
+      "avg_lead_time_hours": 134.05,
+      "on_time_completion_rate": 0.6667,
+      "open_tasks": 2,
+      "overdue_tasks": 2,
+      "comments": 5,
+      "events": 16
+    },
+    {
+      "assignee_id": "user-008",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 80.21,
+      "avg_lead_time_hours": 117.78,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 6,
+      "events": 13
+    },
+    {
+      "assignee_id": "user-009",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 87.15,
+      "avg_lead_time_hours": 136.38,
+      "on_time_completion_rate": 0.5,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 6,
+      "events": 16
+    },
+    {
+      "assignee_id": "user-010",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 69.39,
+      "avg_lead_time_hours": 112.92,
+      "on_time_completion_rate": 0.5,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 3,
+      "events": 11
+    },
+    {
+      "assignee_id": "user-011",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 2,
+      "events": 4
+    },
+    {
+      "assignee_id": "user-012",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 4,
+      "events": 6
+    },
+    {
+      "assignee_id": "user-013",
+      "tasks_completed": 3,
+      "avg_cycle_time_hours": 80.07,
+      "avg_lead_time_hours": 112.46,
+      "on_time_completion_rate": 0.6667,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 5,
+      "events": 17
+    },
+    {
+      "assignee_id": "user-014",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 42.93,
+      "avg_lead_time_hours": 71.5,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 1,
+      "events": 12
+    },
+    {
+      "assignee_id": "user-015",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 2,
+      "events": 3
+    },
+    {
+      "assignee_id": "user-016",
+      "tasks_completed": 4,
+      "avg_cycle_time_hours": 51.59,
+      "avg_lead_time_hours": 98.89,
+      "on_time_completion_rate": 0.5,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 5,
+      "events": 20
+    },
+    {
+      "assignee_id": "user-017",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 6,
+      "events": 7
+    },
+    {
+      "assignee_id": "user-018",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 3,
+      "events": 6
+    },
+    {
+      "assignee_id": "user-019",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 83.52,
+      "avg_lead_time_hours": 117.05,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 3,
+      "overdue_tasks": 3,
+      "comments": 2,
+      "events": 15
+    },
+    {
+      "assignee_id": "user-020",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 47.42,
+      "avg_lead_time_hours": 77.31,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 2,
+      "events": 6
+    },
+    {
+      "assignee_id": "user-021",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 73.14,
+      "avg_lead_time_hours": 104.78,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 3,
+      "overdue_tasks": 3,
+      "comments": 2,
+      "events": 9
+    },
+    {
+      "assignee_id": "user-022",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 4,
+      "events": 5
+    },
+    {
+      "assignee_id": "user-023",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 2,
+      "events": 3
+    },
+    {
+      "assignee_id": "user-024",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 2,
+      "overdue_tasks": 2,
+      "comments": 3,
+      "events": 8
+    },
+    {
+      "assignee_id": "user-025",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 55.69,
+      "avg_lead_time_hours": 73.76,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 2,
+      "overdue_tasks": 2,
+      "comments": 4,
+      "events": 12
+    },
+    {
+      "assignee_id": "user-026",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 3,
+      "events": 6
+    },
+    {
+      "assignee_id": "user-027",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 87.2,
+      "avg_lead_time_hours": 116.3,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 6,
+      "events": 17
+    },
+    {
+      "assignee_id": "user-028",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 75.78,
+      "avg_lead_time_hours": 111.37,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 1,
+      "events": 5
+    },
+    {
+      "assignee_id": "user-029",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 2,
+      "overdue_tasks": 1,
+      "comments": 2,
+      "events": 4
+    },
+    {
+      "assignee_id": "user-030",
+      "tasks_completed": 3,
+      "avg_cycle_time_hours": 64.2,
+      "avg_lead_time_hours": 117.21,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 2,
+      "events": 12
+    },
+    {
+      "assignee_id": "user-031",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 90.03,
+      "avg_lead_time_hours": 149.61,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 3,
+      "overdue_tasks": 3,
+      "comments": 1,
+      "events": 10
+    },
+    {
+      "assignee_id": "user-032",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 66.19,
+      "avg_lead_time_hours": 111.09,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 2,
+      "overdue_tasks": 1,
+      "comments": 1,
+      "events": 12
+    },
+    {
+      "assignee_id": "user-033",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 81.19,
+      "avg_lead_time_hours": 122.65,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 3,
+      "overdue_tasks": 2,
+      "comments": 3,
+      "events": 9
+    },
+    {
+      "assignee_id": "user-034",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 90.98,
+      "avg_lead_time_hours": 125.99,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 2,
+      "events": 10
+    },
+    {
+      "assignee_id": "user-035",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 5,
+      "events": 8
+    },
+    {
+      "assignee_id": "user-036",
+      "tasks_completed": 2,
+      "avg_cycle_time_hours": 96.32,
+      "avg_lead_time_hours": 116.03,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 1,
+      "overdue_tasks": 1,
+      "comments": 6,
+      "events": 17
+    },
+    {
+      "assignee_id": "user-037",
+      "tasks_completed": 1,
+      "avg_cycle_time_hours": 104.12,
+      "avg_lead_time_hours": 121.14,
+      "on_time_completion_rate": 1.0,
+      "open_tasks": 2,
+      "overdue_tasks": 1,
+      "comments": 2,
+      "events": 10
+    },
+    {
+      "assignee_id": "user-038",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 5,
+      "overdue_tasks": 5,
+      "comments": 2,
+      "events": 9
+    },
+    {
+      "assignee_id": "user-039",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 3,
+      "events": 6
+    },
+    {
+      "assignee_id": "user-040",
+      "tasks_completed": 0,
+      "avg_cycle_time_hours": null,
+      "avg_lead_time_hours": null,
+      "on_time_completion_rate": 0.0,
+      "open_tasks": 0,
+      "overdue_tasks": 0,
+      "comments": 1,
+      "events": 4
+    }
+  ],
+  "projects": [
+    {
+      "project_id": "proj-01",
+      "total_tasks": 16,
+      "completed": 8,
+      "open": 8,
+      "overdue": 8,
+      "cancelled": 0,
+      "completion_rate": 0.5,
+      "avg_cycle_time_hours": 64.31
+    },
+    {
+      "project_id": "proj-02",
+      "total_tasks": 10,
+      "completed": 6,
+      "open": 4,
+      "overdue": 4,
+      "cancelled": 0,
+      "completion_rate": 0.6,
+      "avg_cycle_time_hours": 83.6
+    },
+    {
+      "project_id": "proj-03",
+      "total_tasks": 13,
+      "completed": 7,
+      "open": 6,
+      "overdue": 6,
+      "cancelled": 0,
+      "completion_rate": 0.5385,
+      "avg_cycle_time_hours": 56.01
+    },
+    {
+      "project_id": "proj-04",
+      "total_tasks": 10,
+      "completed": 5,
+      "open": 5,
+      "overdue": 4,
+      "cancelled": 0,
+      "completion_rate": 0.5,
+      "avg_cycle_time_hours": 92.8
+    },
+    {
+      "project_id": "proj-05",
+      "total_tasks": 11,
+      "completed": 6,
+      "open": 5,
+      "overdue": 5,
+      "cancelled": 0,
+      "completion_rate": 0.5455,
+      "avg_cycle_time_hours": 60.01
+    },
+    {
+      "project_id": "proj-06",
+      "total_tasks": 7,
+      "completed": 2,
+      "open": 5,
+      "overdue": 4,
+      "cancelled": 0,
+      "completion_rate": 0.2857,
+      "avg_cycle_time_hours": 56.83
+    },
+    {
+      "project_id": "proj-07",
+      "total_tasks": 10,
+      "completed": 8,
+      "open": 2,
+      "overdue": 2,
+      "cancelled": 0,
+      "completion_rate": 0.8,
+      "avg_cycle_time_hours": 91.23
+    },
+    {
+      "project_id": "proj-08",
+      "total_tasks": 12,
+      "completed": 5,
+      "open": 7,
+      "overdue": 4,
+      "cancelled": 0,
+      "completion_rate": 0.4167,
+      "avg_cycle_time_hours": 89.55
+    }
+  ],
+  "overdue": [
+    {
+      "task_id": "task-0000002",
+      "project_id": "proj-01",
+      "assignee_id": "user-034",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "due_date": "2026-09-08T10:05:00+00:00",
+      "days_overdue": 79.6
+    },
+    {
+      "task_id": "task-0000047",
+      "project_id": "proj-08",
+      "assignee_id": "user-038",
+      "status": "TODO",
+      "priority": "LOW",
+      "due_date": "2026-09-18T03:23:00+00:00",
+      "days_overdue": 69.9
+    },
+    {
+      "task_id": "task-0000089",
+      "project_id": "proj-03",
+      "assignee_id": "user-024",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "due_date": "2026-09-21T03:11:00+00:00",
+      "days_overdue": 66.9
+    },
+    {
+      "task_id": "task-0000007",
+      "project_id": "proj-01",
+      "assignee_id": "user-007",
+      "status": "IN_REVIEW",
+      "priority": "LOW",
+      "due_date": "2026-09-21T12:32:00+00:00",
+      "days_overdue": 66.5
+    },
+    {
+      "task_id": "task-0000006",
+      "project_id": "proj-04",
+      "assignee_id": "user-038",
+      "status": "IN_REVIEW",
+      "priority": "MEDIUM",
+      "due_date": "2026-09-22T09:52:00+00:00",
+      "days_overdue": 65.6
+    },
+    {
+      "task_id": "task-0000080",
+      "project_id": "proj-05",
+      "assignee_id": "user-021",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "due_date": "2026-09-24T08:57:00+00:00",
+      "days_overdue": 63.6
+    },
+    {
+      "task_id": "task-0000058",
+      "project_id": "proj-02",
+      "assignee_id": "user-038",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "due_date": "2026-10-01T20:14:00+00:00",
+      "days_overdue": 56.2
+    },
+    {
+      "task_id": "task-0000064",
+      "project_id": "proj-02",
+      "assignee_id": "user-003",
+      "status": "IN_REVIEW",
+      "priority": "URGENT",
+      "due_date": "2026-10-01T22:10:00+00:00",
+      "days_overdue": 56.1
+    },
+    {
+      "task_id": "task-0000026",
+      "project_id": "proj-07",
+      "assignee_id": "user-014",
+      "status": "IN_REVIEW",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-03T10:07:00+00:00",
+      "days_overdue": 54.6
+    },
+    {
+      "task_id": "task-0000030",
+      "project_id": "proj-01",
+      "assignee_id": "user-038",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-03T16:34:00+00:00",
+      "days_overdue": 54.3
+    },
+    {
+      "task_id": "task-0000083",
+      "project_id": "proj-06",
+      "assignee_id": "user-029",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-08T09:54:00+00:00",
+      "days_overdue": 49.6
+    },
+    {
+      "task_id": "task-0000004",
+      "project_id": "proj-05",
+      "assignee_id": "user-022",
+      "status": "TODO",
+      "priority": "LOW",
+      "due_date": "2026-10-10T07:50:00+00:00",
+      "days_overdue": 47.7
+    },
+    {
+      "task_id": "task-0000056",
+      "project_id": "proj-04",
+      "assignee_id": "user-021",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-15T00:10:00+00:00",
+      "days_overdue": 43.0
+    },
+    {
+      "task_id": "task-0000073",
+      "project_id": "proj-05",
+      "assignee_id": "user-020",
+      "status": "TODO",
+      "priority": "HIGH",
+      "due_date": "2026-10-19T19:18:00+00:00",
+      "days_overdue": 38.2
+    },
+    {
+      "task_id": "task-0000082",
+      "project_id": "proj-06",
+      "assignee_id": "user-001",
+      "status": "IN_PROGRESS",
+      "priority": "URGENT",
+      "due_date": "2026-10-21T02:45:00+00:00",
+      "days_overdue": 36.9
+    },
+    {
+      "task_id": "task-0000028",
+      "project_id": "proj-01",
+      "assignee_id": "user-025",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-22T03:01:00+00:00",
+      "days_overdue": 35.9
+    },
+    {
+      "task_id": "task-0000085",
+      "project_id": "proj-02",
+      "assignee_id": "user-038",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-26T03:35:00+00:00",
+      "days_overdue": 31.9
+    },
+    {
+      "task_id": "task-0000025",
+      "project_id": "proj-04",
+      "assignee_id": "user-033",
+      "status": "IN_REVIEW",
+      "priority": "URGENT",
+      "due_date": "2026-10-28T00:52:00+00:00",
+      "days_overdue": 30.0
+    },
+    {
+      "task_id": "task-0000013",
+      "project_id": "proj-04",
+      "assignee_id": "user-009",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-28T04:32:00+00:00",
+      "days_overdue": 29.8
+    },
+    {
+      "task_id": "task-0000033",
+      "project_id": "proj-01",
+      "assignee_id": "user-007",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "due_date": "2026-10-29T07:14:00+00:00",
+      "days_overdue": 28.7
+    },
+    {
+      "task_id": "task-0000072",
+      "project_id": "proj-08",
+      "assignee_id": "user-025",
+      "status": "IN_REVIEW",
+      "priority": "URGENT",
+      "due_date": "2026-10-31T01:53:00+00:00",
+      "days_overdue": 26.9
+    },
+    {
+      "task_id": "task-0000003",
+      "project_id": "proj-05",
+      "assignee_id": "user-032",
+      "status": "IN_REVIEW",
+      "priority": "LOW",
+      "due_date": "2026-11-03T07:08:00+00:00",
+      "days_overdue": 23.7
+    },
+    {
+      "task_id": "task-0000048",
+      "project_id": "proj-07",
+      "assignee_id": "user-033",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-11-05T21:56:00+00:00",
+      "days_overdue": 21.1
+    },
+    {
+      "task_id": "task-0000068",
+      "project_id": "proj-01",
+      "assignee_id": "user-013",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-11-06T18:37:00+00:00",
+      "days_overdue": 20.2
+    },
+    {
+      "task_id": "task-0000024",
+      "project_id": "proj-08",
+      "assignee_id": "user-024",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-11-06T21:23:00+00:00",
+      "days_overdue": 20.1
+    },
+    {
+      "task_id": "task-0000008",
+      "project_id": "proj-03",
+      "assignee_id": "user-019",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "due_date": "2026-11-07T07:59:00+00:00",
+      "days_overdue": 19.7
+    },
+    {
+      "task_id": "task-0000063",
+      "project_id": "proj-03",
+      "assignee_id": "user-010",
+      "status": "TODO",
+      "priority": "HIGH",
+      "due_date": "2026-11-11T11:38:00+00:00",
+      "days_overdue": 15.5
+    },
+    {
+      "task_id": "task-0000042",
+      "project_id": "proj-06",
+      "assignee_id": "user-036",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "due_date": "2026-11-11T22:17:00+00:00",
+      "days_overdue": 15.1
+    },
+    {
+      "task_id": "task-0000046",
+      "project_id": "proj-03",
+      "assignee_id": "user-019",
+      "status": "IN_REVIEW",
+      "priority": "HIGH",
+      "due_date": "2026-11-13T03:08:00+00:00",
+      "days_overdue": 13.9
+    },
+    {
+      "task_id": "task-0000009",
+      "project_id": "proj-02",
+      "assignee_id": "user-031",
+      "status": "IN_REVIEW",
+      "priority": "LOW",
+      "due_date": "2026-11-16T11:47:00+00:00",
+      "days_overdue": 10.5
+    },
+    {
+      "task_id": "task-0000014",
+      "project_id": "proj-08",
+      "assignee_id": "user-021",
+      "status": "IN_REVIEW",
+      "priority": "LOW",
+      "due_date": "2026-11-17T10:22:00+00:00",
+      "days_overdue": 9.6
+    },
+    {
+      "task_id": "task-0000054",
+      "project_id": "proj-01",
+      "assignee_id": "user-031",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "due_date": "2026-11-17T21:32:00+00:00",
+      "days_overdue": 9.1
+    },
+    {
+      "task_id": "task-0000049",
+      "project_id": "proj-06",
+      "assignee_id": "user-019",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "due_date": "2026-11-18T15:42:00+00:00",
+      "days_overdue": 8.3
+    },
+    {
+      "task_id": "task-0000029",
+      "project_id": "proj-05",
+      "assignee_id": "user-031",
+      "status": "IN_REVIEW",
+      "priority": "MEDIUM",
+      "due_date": "2026-11-21T00:44:00+00:00",
+      "days_overdue": 6.0
+    },
+    {
+      "task_id": "task-0000078",
+      "project_id": "proj-01",
+      "assignee_id": "user-011",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "due_date": "2026-11-21T06:19:00+00:00",
+      "days_overdue": 5.7
+    },
+    {
+      "task_id": "task-0000037",
+      "project_id": "proj-03",
+      "assignee_id": "user-012",
+      "status": "IN_REVIEW",
+      "priority": "LOW",
+      "due_date": "2026-11-24T01:56:00+00:00",
+      "days_overdue": 2.9
+    },
+    {
+      "task_id": "task-0000079",
+      "project_id": "proj-03",
+      "assignee_id": "user-037",
+      "status": "IN_PROGRESS",
+      "priority": "HIGH",
+      "due_date": "2026-11-24T10:28:00+00:00",
+      "days_overdue": 2.6
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-09-03",
+      "events": 1,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-04",
+      "events": 4,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-05",
+      "events": 3,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-06",
+      "events": 4,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-07",
+      "events": 2,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-08",
+      "events": 5,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-09",
+      "events": 5,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-10",
+      "events": 9,
+      "completions": 1,
+      "comments": 5
+    },
+    {
+      "date": "2026-09-11",
+      "events": 12,
+      "completions": 1,
+      "comments": 7
+    },
+    {
+      "date": "2026-09-12",
+      "events": 3,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-13",
+      "events": 5,
+      "completions": 0,
+      "comments": 3
+    },
+    {
+      "date": "2026-09-14",
+      "events": 4,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-15",
+      "events": 4,
+      "completions": 1,
+      "comments": 2
+    },
+    {
+      "date": "2026-09-16",
+      "events": 4,
+      "completions": 2,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-17",
+      "events": 4,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-09-18",
+      "events": 5,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-19",
+      "events": 4,
+      "completions": 0,
+      "comments": 3
+    },
+    {
+      "date": "2026-09-20",
+      "events": 1,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-21",
+      "events": 3,
+      "completions": 2,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-22",
+      "events": 3,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-23",
+      "events": 5,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-24",
+      "events": 8,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-09-25",
+      "events": 6,
+      "completions": 0,
+      "comments": 4
+    },
+    {
+      "date": "2026-09-26",
+      "events": 4,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-09-27",
+      "events": 4,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-28",
+      "events": 2,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-29",
+      "events": 5,
+      "completions": 1,
+      "comments": 0
+    },
+    {
+      "date": "2026-09-30",
+      "events": 5,
+      "completions": 2,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-01",
+      "events": 4,
+      "completions": 0,
+      "comments": 3
+    },
+    {
+      "date": "2026-10-02",
+      "events": 4,
+      "completions": 2,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-03",
+      "events": 5,
+      "completions": 0,
+      "comments": 3
+    },
+    {
+      "date": "2026-10-04",
+      "events": 8,
+      "completions": 0,
+      "comments": 3
+    },
+    {
+      "date": "2026-10-05",
+      "events": 3,
+      "completions": 1,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-06",
+      "events": 1,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-07",
+      "events": 4,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-08",
+      "events": 1,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-09",
+      "events": 4,
+      "completions": 1,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-10",
+      "events": 5,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-11",
+      "events": 4,
+      "completions": 1,
+      "comments": 2
+    },
+    {
+      "date": "2026-10-12",
+      "events": 4,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-13",
+      "events": 3,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-14",
+      "events": 7,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-10-15",
+      "events": 9,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-10-16",
+      "events": 4,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-17",
+      "events": 7,
+      "completions": 2,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-18",
+      "events": 7,
+      "completions": 2,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-19",
+      "events": 11,
+      "completions": 1,
+      "comments": 4
+    },
+    {
+      "date": "2026-10-20",
+      "events": 8,
+      "completions": 2,
+      "comments": 4
+    },
+    {
+      "date": "2026-10-21",
+      "events": 10,
+      "completions": 1,
+      "comments": 3
+    },
+    {
+      "date": "2026-10-22",
+      "events": 12,
+      "completions": 1,
+      "comments": 5
+    },
+    {
+      "date": "2026-10-23",
+      "events": 6,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-10-24",
+      "events": 6,
+      "completions": 1,
+      "comments": 2
+    },
+    {
+      "date": "2026-10-25",
+      "events": 9,
+      "completions": 1,
+      "comments": 5
+    },
+    {
+      "date": "2026-10-26",
+      "events": 4,
+      "completions": 1,
+      "comments": 3
+    },
+    {
+      "date": "2026-10-27",
+      "events": 4,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-10-28",
+      "events": 3,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-29",
+      "events": 4,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-10-30",
+      "events": 3,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-10-31",
+      "events": 3,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-01",
+      "events": 5,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-02",
+      "events": 6,
+      "completions": 1,
+      "comments": 3
+    },
+    {
+      "date": "2026-11-03",
+      "events": 3,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-04",
+      "events": 4,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-05",
+      "events": 4,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-06",
+      "events": 7,
+      "completions": 1,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-07",
+      "events": 3,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-08",
+      "events": 3,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-09",
+      "events": 3,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-10",
+      "events": 2,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-11",
+      "events": 5,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-12",
+      "events": 2,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-13",
+      "events": 7,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-14",
+      "events": 3,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-15",
+      "events": 4,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-16",
+      "events": 1,
+      "completions": 1,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-17",
+      "events": 9,
+      "completions": 1,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-18",
+      "events": 3,
+      "completions": 2,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-19",
+      "events": 6,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-20",
+      "events": 7,
+      "completions": 0,
+      "comments": 3
+    },
+    {
+      "date": "2026-11-21",
+      "events": 3,
+      "completions": 2,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-22",
+      "events": 2,
+      "completions": 0,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-23",
+      "events": 2,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-24",
+      "events": 3,
+      "completions": 1,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-25",
+      "events": 2,
+      "completions": 0,
+      "comments": 1
+    },
+    {
+      "date": "2026-11-26",
+      "events": 2,
+      "completions": 0,
+      "comments": 2
+    },
+    {
+      "date": "2026-11-28",
+      "events": 1,
+      "completions": 1,
+      "comments": 0
+    },
+    {
+      "date": "2026-11-29",
+      "events": 1,
+      "completions": 0,
+      "comments": 1
+    }
+  ],
+  "event_types": {
+    "commented": 123,
+    "created": 89,
+    "status_changed": 182
+  },
+  "totals": {
+    "tasks": 89,
+    "people": 40,
+    "projects": 8,
+    "overdue_tasks": 37,
+    "first_event_at": "2026-09-03T03:11:40.618695+00:00",
+    "last_event_at": "2026-11-29T08:13:40.491938+00:00"
+  },
+  "issues": [
+    {
+      "row": 11,
+      "field": "status",
+      "message": "Value error, unknown status 'FINISHED'; expected one of TODO, IN_PROGRESS, IN_REVIEW, BLOCKED, DONE, CANCELLED",
+      "event_id": "evt-000000011"
+    },
+    {
+      "row": 17,
+      "field": "task_id",
+      "message": "Field required",
+      "event_id": "evt-000000017"
+    },
+    {
+      "row": 33,
+      "field": "task_id",
+      "message": "Field required",
+      "event_id": "evt-000000033"
+    },
+    {
+      "row": 57,
+      "field": "status",
+      "message": "Value error, unknown status 'FINISHED'; expected one of TODO, IN_PROGRESS, IN_REVIEW, BLOCKED, DONE, CANCELLED",
+      "event_id": "evt-000000057"
+    },
+    {
+      "row": 358,
+      "field": "task_id",
+      "message": "Field required",
+      "event_id": "evt-000000358"
+    },
+    {
+      "row": 374,
+      "field": "occurred_at",
+      "message": "Value error, invalid ISO-8601 date-time: 'not-a-date'",
+      "event_id": "evt-000000374"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+row,field,message,event_id
+11,status,"Value error, unknown status 'FINISHED'; expected one of TODO, IN_PROGRESS, IN_REVIEW, BLOCKED, DONE, CANCELLED",evt-000000011
+17,task_id,Field required,evt-000000017
+33,task_id,Field required,evt-000000033
+57,status,"Value error, unknown status 'FINISHED'; expected one of TODO, IN_PROGRESS, IN_REVIEW, BLOCKED, DONE, CANCELLED",evt-000000057
+358,task_id,Field required,evt-000000358
+374,occurred_at,"Value error, invalid ISO-8601 date-time: 'not-a-date'",evt-000000374

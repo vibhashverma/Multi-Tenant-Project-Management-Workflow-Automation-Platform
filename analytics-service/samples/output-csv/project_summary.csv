@@ -1,0 +1,9 @@
+project_id,total_tasks,completed,open,overdue,cancelled,completion_rate,avg_cycle_time_hours
+proj-01,16,8,8,8,0,0.5,64.31
+proj-02,10,6,4,4,0,0.6,83.6
+proj-03,13,7,6,6,0,0.5385,56.01
+proj-04,10,5,5,4,0,0.5,92.8
+proj-05,11,6,5,5,0,0.5455,60.01
+proj-06,7,2,5,4,0,0.2857,56.83
+proj-07,10,8,2,2,0,0.8,91.23
+proj-08,12,5,7,4,0,0.4167,89.55
