@@ -1,0 +1,16 @@
+name: Rollback
+on:
+  workflow_dispatch:
+    inputs:
+      environment: { description: "staging or production", required: true, type: choice, options: [staging, production] }
+      sha: { description: "Previously deployed commit SHA (image tag)", required: true }
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ inputs.environment == 'production' && secrets.PRODUCTION_HOST || secrets.STAGING_HOST }}
+        run: scripts/deploy.sh "${{ inputs.environment }}" "${{ inputs.sha }}"

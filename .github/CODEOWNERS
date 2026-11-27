@@ -1,0 +1,7 @@
+# Default owners (replace with the GitHub usernames/teams of the maintainers)
+*                     @worksphere-maintainers
+/backend/             @worksphere-backend
+/frontend/            @worksphere-frontend
+/analytics-service/   @worksphere-data
+/.github/             @worksphere-maintainers
+/backend/prisma/      @worksphere-backend @worksphere-maintainers
