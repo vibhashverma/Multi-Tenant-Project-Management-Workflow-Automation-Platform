@@ -1,0 +1,1 @@
+Database artifacts live with the API that owns them: `backend/prisma/` (schema, migrations, integrity SQL, seed). Documentation and ER diagram: [`docs/database/README.md`](../docs/database/README.md).

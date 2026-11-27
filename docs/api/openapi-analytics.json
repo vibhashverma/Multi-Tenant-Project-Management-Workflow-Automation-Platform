@@ -1,0 +1,1427 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WorkSphere Analytics Service",
+    "description": "\nStateless analytics for WorkSphere. The core API (Node/Express) assembles a\ntenant-scoped dataset from PostgreSQL and POSTs it here; this service computes\nproject health, workload, cycle time, delivery, overdue and productivity\nmetrics. It holds no data and never connects to the database.\n\n**Authentication:** `Authorization: Bearer <ANALYTICS_SERVICE_TOKEN>` (service-to-service).\n\n**Errors:** `{ \"error\": { \"code\", \"message\", \"requestId\", \"details?\" } }` \u2014 401 bad token,\n413 body too large, 422 validation failure, 500 internal error (no stack traces).\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Liveness probe",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Readiness probe",
+        "description": "Ready when configuration is valid and the computation engine works end-to-end.",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/project-health": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Health score per project",
+        "operationId": "project_health_api_v1_analytics_project_health_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectHealthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid service token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/workload": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Open work and utilization per member",
+        "operationId": "workload_api_v1_analytics_workload_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkloadResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid service token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/cycle-time": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Cycle- and lead-time distributions",
+        "operationId": "cycle_time_api_v1_analytics_cycle_time_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CycleTimeResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid service token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/delivery": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "On-time delivery and weekly throughput",
+        "operationId": "delivery_api_v1_analytics_delivery_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid service token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/overdue": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Overdue tasks with aging buckets",
+        "operationId": "overdue_api_v1_analytics_overdue_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverdueResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid service token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/productivity": {
+      "post": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Throughput and on-time rate per member",
+        "operationId": "productivity_api_v1_analytics_productivity_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductivityResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid service token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyticsRequest": {
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Organizationid"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectIn"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Projects"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/MemberIn"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "title": "Members"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/TaskIn"
+            },
+            "type": "array",
+            "maxItems": 200000,
+            "title": "Tasks"
+          },
+          "windowDays": {
+            "type": "integer",
+            "maximum": 730.0,
+            "minimum": 1.0,
+            "title": "Windowdays",
+            "description": "Look-back window for completion-based metrics",
+            "default": 90
+          },
+          "capacityHoursPerWeek": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 168.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacityhoursperweek"
+          }
+        },
+        "type": "object",
+        "required": [
+          "organizationId",
+          "asOf"
+        ],
+        "title": "AnalyticsRequest"
+      },
+      "CycleTimeResponse": {
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "windowDays": {
+            "type": "integer",
+            "title": "Windowdays"
+          },
+          "cycleTimeHours": {
+            "$ref": "#/components/schemas/Distribution"
+          },
+          "leadTimeHours": {
+            "$ref": "#/components/schemas/Distribution"
+          },
+          "byPriority": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Bypriority"
+          },
+          "byProject": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Byproject"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asOf",
+          "windowDays",
+          "cycleTimeHours",
+          "leadTimeHours",
+          "byPriority",
+          "byProject"
+        ],
+        "title": "CycleTimeResponse"
+      },
+      "DeliveryResponse": {
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "windowDays": {
+            "type": "integer",
+            "title": "Windowdays"
+          },
+          "completed": {
+            "type": "integer",
+            "title": "Completed"
+          },
+          "completedWithDueDate": {
+            "type": "integer",
+            "title": "Completedwithduedate"
+          },
+          "onTime": {
+            "type": "integer",
+            "title": "Ontime"
+          },
+          "late": {
+            "type": "integer",
+            "title": "Late"
+          },
+          "onTimeRate": {
+            "type": "number",
+            "title": "Ontimerate"
+          },
+          "averageLatenessHours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Averagelatenesshours"
+          },
+          "weeklyThroughput": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Weeklythroughput"
+          },
+          "byProject": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Byproject"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asOf",
+          "windowDays",
+          "completed",
+          "completedWithDueDate",
+          "onTime",
+          "late",
+          "onTimeRate",
+          "averageLatenessHours",
+          "weeklyThroughput",
+          "byProject"
+        ],
+        "title": "DeliveryResponse"
+      },
+      "Distribution": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean"
+          },
+          "median": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median"
+          },
+          "p85": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P85"
+          },
+          "p95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95"
+          },
+          "min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count",
+          "mean",
+          "median",
+          "p85",
+          "p95",
+          "min",
+          "max"
+        ],
+        "title": "Distribution"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "requestId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requestid"
+          },
+          "details": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "MemberIn": {
+        "properties": {
+          "userId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Userid"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "userId",
+          "name"
+        ],
+        "title": "MemberIn"
+      },
+      "MemberProductivity": {
+        "properties": {
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "completed": {
+            "type": "integer",
+            "title": "Completed"
+          },
+          "throughputPerWeek": {
+            "type": "number",
+            "title": "Throughputperweek"
+          },
+          "avgCycleTimeHours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avgcycletimehours"
+          },
+          "onTimeRate": {
+            "type": "number",
+            "title": "Ontimerate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "userId",
+          "name",
+          "completed",
+          "throughputPerWeek",
+          "avgCycleTimeHours",
+          "onTimeRate"
+        ],
+        "title": "MemberProductivity"
+      },
+      "MemberWorkload": {
+        "properties": {
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "openTasks": {
+            "type": "integer",
+            "title": "Opentasks"
+          },
+          "inProgress": {
+            "type": "integer",
+            "title": "Inprogress"
+          },
+          "blocked": {
+            "type": "integer",
+            "title": "Blocked"
+          },
+          "overdue": {
+            "type": "integer",
+            "title": "Overdue"
+          },
+          "dueNext7Days": {
+            "type": "integer",
+            "title": "Duenext7Days"
+          },
+          "openEstimateHours": {
+            "type": "number",
+            "title": "Openestimatehours"
+          },
+          "utilization": {
+            "type": "number",
+            "title": "Utilization"
+          },
+          "loadLevel": {
+            "type": "string",
+            "enum": [
+              "IDLE",
+              "LOW",
+              "BALANCED",
+              "HIGH",
+              "OVERLOADED"
+            ],
+            "title": "Loadlevel"
+          },
+          "completedLast14Days": {
+            "type": "integer",
+            "title": "Completedlast14Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "userId",
+          "name",
+          "openTasks",
+          "inProgress",
+          "blocked",
+          "overdue",
+          "dueNext7Days",
+          "openEstimateHours",
+          "utilization",
+          "loadLevel",
+          "completedLast14Days"
+        ],
+        "title": "MemberWorkload"
+      },
+      "OverdueResponse": {
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "aging": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Aging"
+          },
+          "byPriority": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Bypriority"
+          },
+          "byAssignee": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Byassignee"
+          },
+          "byProject": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Byproject"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/OverdueTask"
+            },
+            "type": "array",
+            "title": "Tasks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asOf",
+          "total",
+          "aging",
+          "byPriority",
+          "byAssignee",
+          "byProject",
+          "tasks"
+        ],
+        "title": "OverdueResponse"
+      },
+      "OverdueTask": {
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "title": "Taskid"
+          },
+          "projectId": {
+            "type": "string",
+            "title": "Projectid"
+          },
+          "assigneeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigneeid"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "URGENT"
+            ],
+            "title": "Priority"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "TODO",
+              "IN_PROGRESS",
+              "IN_REVIEW",
+              "BLOCKED",
+              "DONE",
+              "CANCELLED"
+            ],
+            "title": "Status"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Duedate"
+          },
+          "daysOverdue": {
+            "type": "number",
+            "title": "Daysoverdue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taskId",
+          "projectId",
+          "assigneeId",
+          "priority",
+          "status",
+          "dueDate",
+          "daysOverdue"
+        ],
+        "title": "OverdueTask"
+      },
+      "ProductivityResponse": {
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "windowDays": {
+            "type": "integer",
+            "title": "Windowdays"
+          },
+          "completed": {
+            "type": "integer",
+            "title": "Completed"
+          },
+          "throughputPerWeek": {
+            "type": "number",
+            "title": "Throughputperweek"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/MemberProductivity"
+            },
+            "type": "array",
+            "title": "Members"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asOf",
+          "windowDays",
+          "completed",
+          "throughputPerWeek",
+          "members"
+        ],
+        "title": "ProductivityResponse"
+      },
+      "ProjectHealth": {
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "title": "Projectid"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "healthScore": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Healthscore",
+            "description": "0-100; null when the project has no tasks"
+          },
+          "health": {
+            "type": "string",
+            "enum": [
+              "ON_TRACK",
+              "AT_RISK",
+              "OFF_TRACK",
+              "NO_DATA"
+            ],
+            "title": "Health"
+          },
+          "totalTasks": {
+            "type": "integer",
+            "title": "Totaltasks"
+          },
+          "completedTasks": {
+            "type": "integer",
+            "title": "Completedtasks"
+          },
+          "openTasks": {
+            "type": "integer",
+            "title": "Opentasks"
+          },
+          "overdueTasks": {
+            "type": "integer",
+            "title": "Overduetasks"
+          },
+          "blockedTasks": {
+            "type": "integer",
+            "title": "Blockedtasks"
+          },
+          "completionRate": {
+            "type": "number",
+            "title": "Completionrate"
+          },
+          "overdueRatio": {
+            "type": "number",
+            "title": "Overdueratio"
+          },
+          "blockedRatio": {
+            "type": "number",
+            "title": "Blockedratio"
+          },
+          "elapsedRatio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsedratio",
+            "description": "Share of the planned schedule that has elapsed"
+          },
+          "scheduleVariance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedulevariance",
+            "description": "completionRate - elapsedRatio (negative = behind)"
+          },
+          "completedLast14Days": {
+            "type": "integer",
+            "title": "Completedlast14Days"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "projectId",
+          "key",
+          "name",
+          "healthScore",
+          "health",
+          "totalTasks",
+          "completedTasks",
+          "openTasks",
+          "overdueTasks",
+          "blockedTasks",
+          "completionRate",
+          "overdueRatio",
+          "blockedRatio",
+          "elapsedRatio",
+          "scheduleVariance",
+          "completedLast14Days",
+          "reasons"
+        ],
+        "title": "ProjectHealth"
+      },
+      "ProjectHealthResponse": {
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectHealth"
+            },
+            "type": "array",
+            "title": "Projects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asOf",
+          "projects"
+        ],
+        "title": "ProjectHealthResponse"
+      },
+      "ProjectIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 1,
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNING",
+              "ACTIVE",
+              "ON_HOLD",
+              "COMPLETED",
+              "ARCHIVED"
+            ],
+            "title": "Status"
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startdate"
+          },
+          "dueDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duedate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "name",
+          "status"
+        ],
+        "title": "ProjectIn"
+      },
+      "TaskIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "projectId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Projectid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "TODO",
+              "IN_PROGRESS",
+              "IN_REVIEW",
+              "BLOCKED",
+              "DONE",
+              "CANCELLED"
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "URGENT"
+            ],
+            "title": "Priority"
+          },
+          "assigneeId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigneeid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startedat"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completedat"
+          },
+          "dueDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duedate"
+          },
+          "estimateHours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimatehours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "projectId",
+          "status",
+          "priority",
+          "createdAt"
+        ],
+        "title": "TaskIn"
+      },
+      "WorkloadResponse": {
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Asof"
+          },
+          "capacityHoursPerWeek": {
+            "type": "number",
+            "title": "Capacityhoursperweek"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/MemberWorkload"
+            },
+            "type": "array",
+            "title": "Members"
+          },
+          "unassignedOpenTasks": {
+            "type": "integer",
+            "title": "Unassignedopentasks"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asOf",
+          "capacityHoursPerWeek",
+          "members",
+          "unassignedOpenTasks",
+          "summary"
+        ],
+        "title": "WorkloadResponse"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "Shared service token issued to the WorkSphere core API",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
