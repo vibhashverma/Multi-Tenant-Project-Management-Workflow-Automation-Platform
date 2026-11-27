@@ -88,6 +88,3 @@ Swagger: http://localhost:4000/docs and http://localhost:8000/docs · specs in `
 - Docker images/Compose, GitHub PRs/branch protection, CI runs and cloud deployment are **not** verified — they require Docker, a GitHub remote and hosting. See `docs/evidence-checklist.md`.
 - Frontend unit coverage is low (pages are covered by E2E).
 
-## Demo video
-
-[`evidence/demo/worksphere-demo.webm`](evidence/demo/worksphere-demo.webm) is a 4-minute walkthrough recorded by Playwright against the real local stack with the seeded demo data: login, dashboard, projects, Kanban board, task detail, teams, members, workflows, notifications, analytics, audit, platform admin and the API docs. Re-record it with `cd frontend && npx playwright test -c tests/demo/demo.config.ts`. It opens in Chrome, Edge, Firefox or VLC.
