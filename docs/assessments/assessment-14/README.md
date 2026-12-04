@@ -63,6 +63,21 @@ Not deployed.
 ## 17. Future improvements
 Managed Postgres (PITR), uptime monitoring, Grafana dashboards.
 
+
+## Live demo deployment (Render, free plan) — verified 2026-12-04
+
+Deployed from [`render.yaml`](../../../render.yaml) as a Render Blueprint (commit `56b363c`): PostgreSQL, Key Value (Redis), API (+ in-process worker), analytics service and web frontend, all on free plans.
+
+| Service | URL |
+|---|---|
+| Web app | https://worksphere-web-k7q2.onrender.com |
+| API | https://worksphere-api-k7q2.onrender.com (`/ready`, `/docs`) |
+| Analytics | https://worksphere-analytics-k7q2.onrender.com (`/health`, `/docs`) |
+
+Checks run against the live deployment: `GET /ready` → 200 with database, redis, analytics and storage all `ok`; analytics `/health` → 200; web `/login` → 200; demo login through the web app's `/api/v1` proxy → 200 with the refresh cookie set; `GET /api/v1/organizations` with the issued token → Acme Corp (seed applied); Socket.IO polling handshake → 200.
+
+This is a **demo** deployment, not the production design in this folder: the worker shares the API process, free services sleep after 15 min idle, the free database expires after 30 days, e-mails are written to disk instead of sent, and attachments live on ephemeral disk. No custom domain, TLS is Render's default `onrender.com` certificate.
+
 ## Screenshots
 
 No screenshots: nothing has been deployed. Nothing here is mocked up.
