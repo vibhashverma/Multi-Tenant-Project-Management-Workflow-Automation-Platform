@@ -80,5 +80,9 @@
     "socket.io": "^4.8.4",
     "swagger-ui-express": "^5.0.1",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.2",
+    "effect": "^3.22.6"
   }
 }
