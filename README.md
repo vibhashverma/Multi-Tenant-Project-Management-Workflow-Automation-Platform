@@ -2,6 +2,16 @@
 
 A multi-tenant SaaS where organizations plan projects, assign work, collaborate, automate workflows, receive real-time notifications and analyse delivery — with strict tenant isolation enforced in the API **and** the database.
 
+## 🚀 Live demo
+
+**https://worksphere-web-k7q2.onrender.com**
+
+Sign in with `owner@acme.test` / `WorkSphere!2026` (also `pm@acme.test`, `dev@acme.test`, `auditor@acme.test`; platform admin: `admin@worksphere.test`). Demo data only — don't enter real information.
+
+API docs: https://worksphere-api-k7q2.onrender.com/docs · Analytics docs: https://worksphere-analytics-k7q2.onrender.com/docs
+
+> Hosted on Render's free plan: after 15 minutes without visitors the services sleep, so the first visit can take about a minute to load.
+
 ## Features
 Organizations, invitations, teams, role-based access (platform admin, owner, project manager, member, auditor) · projects, milestones, Kanban board, task list, tasks/subtasks/comments/attachments · optimistic concurrency with conflict resolution UI · complete activity history and append-only audit log · workflow automation rules with execution history · real-time updates (Socket.IO) · de-duplicated in-app + e-mail notifications, reminders, iCalendar feed · analytics (health, workload, cycle time, delivery, overdue, productivity) via a FastAPI service · signed idempotent webhooks · platform administration with job recovery.
 
