@@ -1,0 +1,118 @@
+# Render Blueprint: free-plan DEMO deployment of WorkSphere.
+#
+# Differences from the production design (docs/deployment):
+#  - The background worker runs inside the API service (free plan has no
+#    background workers). A worker crash is not restarted separately.
+#  - Free services sleep after 15 min idle; the free database expires after 30 days.
+#  - E-mails are written to the API's local disk (not delivered) and
+#    attachments use local disk, which is wiped on every restart/deploy.
+#  - Demo data is seeded on start (idempotent) — demo accounts are public.
+#
+# Services talk over their PUBLIC URLs because free web services cannot
+# receive private-network traffic. The URLs below assume Render keeps these
+# service names; if a name is taken Render adds a suffix — then update the
+# *_URL / CORS_ORIGINS values in the dashboard and redeploy the frontend.
+
+databases:
+  - name: worksphere-db
+    plan: free
+
+services:
+  - type: keyvalue
+    name: worksphere-redis
+    plan: free
+    maxmemoryPolicy: noeviction # required by BullMQ
+    ipAllowList: [] # internal connections only
+
+  - type: web
+    name: worksphere-api-k7q2
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildFilter:
+      paths: [backend/**, shared/**]
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: >-
+      npx prisma migrate deploy &&
+      (npx tsx prisma/seed.ts || echo "seed skipped") &&
+      (node dist/worker.js &) &&
+      node dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_DEMO_SEED
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase: { name: worksphere-db, property: connectionString }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: worksphere-redis, property: connectionString }
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: STORAGE_SIGNING_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: ANALYTICS_SERVICE_TOKEN
+        fromService: { type: web, name: worksphere-analytics-k7q2, envVarKey: ANALYTICS_SERVICE_TOKEN }
+      - key: ANALYTICS_SERVICE_URL
+        value: https://worksphere-analytics-k7q2.onrender.com
+      - key: ANALYTICS_TIMEOUT_MS
+        value: "60000" # the free analytics service may be waking up
+      - key: API_PUBLIC_URL
+        value: https://worksphere-api-k7q2.onrender.com
+      - key: FRONTEND_URL
+        value: https://worksphere-web-k7q2.onrender.com
+      - key: CORS_ORIGINS
+        value: https://worksphere-web-k7q2.onrender.com
+      - key: WORKER_CONCURRENCY
+        value: "2"
+
+  - type: web
+    name: worksphere-analytics-k7q2
+    runtime: python
+    plan: free
+    rootDir: analytics-service
+    buildFilter:
+      paths: [analytics-service/**]
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: ENVIRONMENT
+        value: production
+      - key: ANALYTICS_SERVICE_TOKEN
+        generateValue: true
+
+  - type: web
+    name: worksphere-web-k7q2
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildFilter:
+      paths: [frontend/**, shared/**]
+    # Next.js "standalone" output needs its static assets copied next to server.js.
+    buildCommand: >-
+      npm ci --include=dev && npm run build &&
+      cp -r .next/static .next/standalone/frontend/.next/static &&
+      (cp -r public .next/standalone/frontend/public 2>/dev/null || true)
+    startCommand: node .next/standalone/frontend/server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOSTNAME
+        value: 0.0.0.0
+      # Build-time values: the Next server proxies /api/v1 to the API (so the
+      # refresh cookie stays first-party); the browser opens Socket.IO directly.
+      - key: BACKEND_URL
+        value: https://worksphere-api-k7q2.onrender.com
+      - key: NEXT_PUBLIC_REALTIME_URL
+        value: https://worksphere-api-k7q2.onrender.com

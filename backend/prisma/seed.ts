@@ -20,7 +20,10 @@ const at = (offsetDays: number, hour = 10) => {
 };
 
 async function main() {
-  if (process.env.NODE_ENV === 'production') throw new Error('Refusing to seed demo data in production');
+  // ALLOW_DEMO_SEED=true is set only on the public demo deployment (render.yaml).
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    throw new Error('Refusing to seed demo data in production');
+  }
   if (await prisma.organization.findUnique({ where: { slug: 'acme' } })) {
     console.log('Seed data already present — nothing to do.');
     return;
