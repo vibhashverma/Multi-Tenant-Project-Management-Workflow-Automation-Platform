@@ -4,7 +4,8 @@ A multi-tenant SaaS where organizations plan projects, assign work, collaborate,
 
 ## 🚀 Live demo
 
-**https://worksphere-web-k7q2.onrender.com**
+- **Azure:** https://ws-gateway.purplemushroom-33c87e66.centralindia.azurecontainerapps.io ([how it's deployed](docs/deployment/azure.md))
+- **Render:** https://worksphere-web-k7q2.onrender.com
 
 Sign in with `owner@acme.test` / `WorkSphere!2026` (also `pm@acme.test`, `dev@acme.test`, `auditor@acme.test`; platform admin: `admin@worksphere.test`). Demo data only — don't enter real information.
 

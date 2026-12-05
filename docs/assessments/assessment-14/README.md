@@ -78,6 +78,11 @@ Checks run against the live deployment: `GET /ready` → 200 with database, redi
 
 This is a **demo** deployment, not the production design in this folder: the worker shares the API process, free services sleep after 15 min idle, the free database expires after 30 days, e-mails are written to disk instead of sent, and attachments live on ephemeral disk. No custom domain, TLS is Render's default `onrender.com` certificate.
 
+
+## Live deployment on Microsoft Azure — verified 2026-12-06
+
+https://ws-gateway.purplemushroom-33c87e66.centralindia.azurecontainerapps.io — Container Apps (nginx gateway, Next.js, API + worker, FastAPI) running the CI-built images for commit `7851ca6`, Azure Database for PostgreSQL Flexible Server and Azure Managed Redis. `/ready` reports database, redis, analytics and storage ok; demo login and organization listing work through the gateway; Socket.IO handshake succeeds. Design, the platform constraints met on the way and the release procedure: [docs/deployment/azure.md](../../deployment/azure.md).
+
 ## Screenshots
 
 No screenshots: nothing has been deployed. Nothing here is mocked up.
