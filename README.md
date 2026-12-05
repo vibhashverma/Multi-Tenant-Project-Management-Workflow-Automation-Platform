@@ -4,14 +4,11 @@ A multi-tenant SaaS where organizations plan projects, assign work, collaborate,
 
 ## 🚀 Live demo
 
-- **Azure:** https://ws-gateway.purplemushroom-33c87e66.centralindia.azurecontainerapps.io ([how it's deployed](docs/deployment/azure.md))
-- **Render:** https://worksphere-web-k7q2.onrender.com
+**https://ws-gateway.purplemushroom-33c87e66.centralindia.azurecontainerapps.io** — hosted on Microsoft Azure ([how it's deployed](docs/deployment/azure.md))
 
 Sign in with `owner@acme.test` / `WorkSphere!2026` (also `pm@acme.test`, `dev@acme.test`, `auditor@acme.test`; platform admin: `admin@worksphere.test`). Demo data only — don't enter real information.
 
-API docs: https://worksphere-api-k7q2.onrender.com/docs · Analytics docs: https://worksphere-analytics-k7q2.onrender.com/docs
-
-> Hosted on Render's free plan: after 15 minutes without visitors the services sleep, so the first visit can take about a minute to load.
+API docs: https://ws-api.purplemushroom-33c87e66.centralindia.azurecontainerapps.io/docs · Analytics docs: https://ws-analytics.purplemushroom-33c87e66.centralindia.azurecontainerapps.io/docs
 
 ## Features
 Organizations, invitations, teams, role-based access (platform admin, owner, project manager, member, auditor) · projects, milestones, Kanban board, task list, tasks/subtasks/comments/attachments · optimistic concurrency with conflict resolution UI · complete activity history and append-only audit log · workflow automation rules with execution history · real-time updates (Socket.IO) · de-duplicated in-app + e-mail notifications, reminders, iCalendar feed · analytics (health, workload, cycle time, delivery, overdue, productivity) via a FastAPI service · signed idempotent webhooks · platform administration with job recovery.
