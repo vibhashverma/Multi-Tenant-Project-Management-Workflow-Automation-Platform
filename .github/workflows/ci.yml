@@ -173,6 +173,10 @@ jobs:
   deploy-staging:
     name: Deploy to staging
     needs: [images, e2e]
+    # Runs only once an SSH staging server is configured (repository variable
+    # STAGING_URL + secrets DEPLOY_SSH_KEY / STAGING_HOST). The live demos are
+    # deployed separately (render.yaml, docs/deployment/azure.md).
+    if: vars.STAGING_URL != ''
     runs-on: ubuntu-latest
     environment: { name: staging, url: "${{ vars.STAGING_URL }}" }
     steps:
